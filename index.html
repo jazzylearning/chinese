@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中文学习 – Chinesisch Lernen – Vollständiger Kurs</title>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.min.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap');
+:root{--cn-red:#DE2910;--cn-gold:#FFDE00;--cn-dark:#1a1a2e;--cn-accent:#e94560;--cn-bg:#0f0f23;--cn-card:#16213e;--cn-card2:#1a1a3e;--cn-text:#e0e0e0;--cn-success:#00b894;--cn-warn:#fdcb6e;}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+body{font-family:'Inter','Noto Sans SC',sans-serif;background:var(--cn-bg);color:var(--cn-text);line-height:1.7;}
+.chinese{font-family:'Noto Sans SC',sans-serif;}
+h1,h2,h3,h4{font-weight:700;color:#fff;}
+.hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);padding:60px 20px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'中文';position:absolute;font-size:20rem;opacity:0.03;top:-40px;right:-20px;font-family:'Noto Sans SC';font-weight:900;color:#fff;}
+.hero h1{font-size:3rem;background:linear-gradient(90deg,var(--cn-gold),var(--cn-accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px;}
+.hero p{font-size:1.2rem;color:#a0a0c0;max-width:700px;margin:0 auto;}
+nav.sticky-nav{position:sticky;top:0;z-index:100;background:rgba(15,15,35,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.05);padding:8px 0;overflow-x:auto;white-space:nowrap;}
+nav.sticky-nav .nav-inner{display:flex;gap:6px;padding:0 20px;justify-content:center;flex-wrap:wrap;}
+nav.sticky-nav a{padding:6px 14px;border-radius:20px;font-size:0.85rem;color:#a0a0c0;text-decoration:none;transition:all .3s;border:1px solid transparent;}
+nav.sticky-nav a:hover,nav.sticky-nav a.active{background:var(--cn-accent);color:#fff;border-color:var(--cn-accent);}
+.container{max-width:1100px;margin:0 auto;padding:20px;}
+.section{margin:40px 0;padding:30px;background:var(--cn-card);border-radius:16px;border:1px solid rgba(255,255,255,0.05);}
+.section h2{font-size:2rem;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--cn-accent);display:flex;align-items:center;gap:12px;}
+.section h3{font-size:1.4rem;margin:20px 0 10px;color:var(--cn-gold);}
+.section h4{font-size:1.1rem;margin:15px 0 8px;color:var(--cn-accent);}
+.grammar-rule{background:var(--cn-card2);border-radius:12px;padding:20px;margin:15px 0;border-left:4px solid var(--cn-accent);}
+.grammar-rule .formula{background:rgba(233,69,96,0.15);padding:10px 16px;border-radius:8px;font-family:monospace;font-size:1.05rem;margin:10px 0;color:var(--cn-gold);display:inline-block;}
+.example{background:rgba(0,184,148,0.08);border-radius:8px;padding:12px 16px;margin:8px 0;border-left:3px solid var(--cn-success);}
+.example .cn{font-size:1.3rem;font-family:'Noto Sans SC';font-weight:500;color:#fff;}
+.example .py{color:var(--cn-gold);font-style:italic;}
+.example .de{color:#a0a0c0;}
+.tone-box{display:inline-flex;flex-direction:column;align-items:center;background:var(--cn-card2);padding:15px 20px;border-radius:12px;margin:6px;min-width:120px;cursor:pointer;transition:transform .2s,box-shadow .2s;border:1px solid rgba(255,255,255,0.05);}
+.tone-box:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(233,69,96,0.2);}
+.tone-box .num{font-size:2rem;font-weight:700;color:var(--cn-accent);}
+.tone-box .desc{font-size:0.85rem;color:#a0a0c0;}
+.tone-box .sample{font-size:1.5rem;font-family:'Noto Sans SC';color:#fff;}
+.audio-btn{display:inline-flex;align-items:center;gap:5px;background:var(--cn-accent);color:#fff;border:none;padding:5px 12px;border-radius:20px;cursor:pointer;font-size:0.8rem;transition:all .2s;}
+.audio-btn:hover{background:#ff6b81;transform:scale(1.05);}
+.audio-btn svg{width:14px;height:14px;}
+table.vocab-table{width:100%;border-collapse:separate;border-spacing:0;margin:15px 0;border-radius:12px;overflow:hidden;}
+table.vocab-table th{background:var(--cn-accent);color:#fff;padding:12px 15px;text-align:left;font-size:0.9rem;font-weight:600;}
+table.vocab-table td{padding:10px 15px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.95rem;}
+table.vocab-table tr:nth-child(even){background:rgba(255,255,255,0.02);}
+table.vocab-table tr:hover{background:rgba(233,69,96,0.08);}
+table.vocab-table .cn-cell{font-family:'Noto Sans SC';font-size:1.2rem;font-weight:500;color:#fff;}
+.topic-tab-container{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0;}
+.topic-tab{padding:8px 16px;border-radius:20px;cursor:pointer;font-size:0.85rem;background:var(--cn-card2);color:#a0a0c0;border:1px solid rgba(255,255,255,0.08);transition:all .3s;}
+.topic-tab:hover,.topic-tab.active{background:var(--cn-accent);color:#fff;border-color:var(--cn-accent);}
+.topic-content{display:none;}
+.topic-content.active{display:block;}
+.flashcard-area{perspective:1000px;margin:20px auto;max-width:500px;}
+.flashcard{width:100%;min-height:280px;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform 0.6s;}
+.flashcard.flipped{transform:rotateY(180deg);}
+.flashcard-face{position:absolute;width:100%;min-height:280px;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;}
+.flashcard-front{background:linear-gradient(135deg,#1a1a3e,#2a2a5e);border:2px solid var(--cn-accent);}
+.flashcard-back{background:linear-gradient(135deg,#0f3460,#1a1a3e);border:2px solid var(--cn-success);transform:rotateY(180deg);}
+.flashcard-front .big{font-size:3rem;font-family:'Noto Sans SC';font-weight:700;color:#fff;}
+.flashcard-front .sub{font-size:1.1rem;color:var(--cn-gold);margin-top:8px;}
+.flashcard-back .big{font-size:2rem;color:#fff;font-weight:600;}
+.flashcard-back .sub{font-size:1.4rem;font-family:'Noto Sans SC';color:var(--cn-gold);margin-top:8px;}
+.fc-controls{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap;}
+.fc-btn{padding:10px 24px;border-radius:25px;border:none;cursor:pointer;font-size:0.95rem;font-weight:600;transition:all .2s;}
+.fc-btn.prev{background:var(--cn-card2);color:#fff;border:1px solid rgba(255,255,255,0.1);}
+.fc-btn.next{background:var(--cn-accent);color:#fff;}
+.fc-btn.dir{background:var(--cn-gold);color:#1a1a2e;}
+.fc-btn:hover{transform:scale(1.05);}
+.fc-counter{text-align:center;margin:10px 0;color:#a0a0c0;font-size:0.9rem;}
+.fc-mode{display:flex;gap:10px;justify-content:center;margin:15px 0;}
+.fc-mode label{display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 16px;border-radius:20px;background:var(--cn-card2);border:1px solid rgba(255,255,255,0.08);transition:all .3s;font-size:0.9rem;}
+.fc-mode input:checked+span{color:var(--cn-gold);}
+.quiz-option{display:block;width:100%;padding:14px 20px;margin:8px 0;border-radius:12px;background:var(--cn-card2);border:2px solid rgba(255,255,255,0.08);color:#fff;cursor:pointer;font-size:1rem;text-align:left;transition:all .2s;}
+.quiz-option:hover{border-color:var(--cn-accent);background:rgba(233,69,96,0.1);}
+.quiz-option.correct{border-color:var(--cn-success);background:rgba(0,184,148,0.15);color:var(--cn-success);}
+.quiz-option.wrong{border-color:#e74c3c;background:rgba(231,76,60,0.15);color:#e74c3c;}
+.ref-list{list-style:none;padding:0;}
+.ref-list li{padding:12px 16px;margin:8px 0;background:var(--cn-card2);border-radius:10px;border-left:3px solid var(--cn-gold);}
+.ref-list li a{color:var(--cn-gold);text-decoration:none;}
+.ref-list li a:hover{text-decoration:underline;color:var(--cn-accent);}
+.pinyin-chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px;margin:15px 0;}
+.pinyin-cell{background:var(--cn-card2);padding:8px;border-radius:8px;text-align:center;cursor:pointer;transition:all .2s;border:1px solid rgba(255,255,255,0.05);font-size:0.9rem;}
+.pinyin-cell:hover{background:var(--cn-accent);color:#fff;transform:scale(1.05);}
+.progress-bar{height:6px;background:var(--cn-card2);border-radius:3px;overflow:hidden;margin:10px 0;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--cn-accent),var(--cn-gold));border-radius:3px;transition:width .5s;}
+.search-box{width:100%;padding:12px 20px;border-radius:25px;border:2px solid rgba(255,255,255,0.1);background:var(--cn-card2);color:#fff;font-size:1rem;outline:none;transition:border-color .3s;}
+.search-box:focus{border-color:var(--cn-accent);}
+.collapsible{cursor:pointer;user-select:none;}
+.collapsible::after{content:' ▼';font-size:0.7em;transition:transform .3s;}
+.collapsible.open::after{content:' ▲';}
+.collapse-content{max-height:0;overflow:hidden;transition:max-height .5s ease-out;}
+.collapse-content.open{max-height:5000px;}
+@media(max-width:768px){.hero h1{font-size:2rem;}.section{padding:15px;margin:20px 0;}table.vocab-table{font-size:0.85rem;}table.vocab-table td,table.vocab-table th{padding:8px 10px;}.flashcard-front .big{font-size:2.2rem;}}
+</style>
+</head>
+<body>
+<!-- HERO -->
+<div class="hero">
+<h1>🇨🇳 中文学习 – Chinesisch Lernen</h1>
+<p>Vollständiger interaktiver Kurs mit Grammatik, Wortschatz, Audio-Aussprache, Lernkarten und Übungen</p>
+<p style="margin-top:12px;font-size:0.9rem;color:#a0a0c0;">🔊 Audio-Funktion nutzt die Web Speech API – funktioniert am besten in Chrome, Edge & Safari</p>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="sticky-nav" id="mainNav">
+<div class="nav-inner">
+<a href="#aussprache">🗣️ Aussprache</a>
+<a href="#grammatik">📖 Grammatik</a>
+<a href="#wortschatz">📚 Wortschatz</a>
+<a href="#saetze">✍️ Sätze</a>
+<a href="#lernkarten">🃏 Lernkarten</a>
+<a href="#quiz">🧠 Quiz</a>
+<a href="#suche">🔍 Suche</a>
+<a href="#referenzen">📋 Referenzen</a>
+</div>
+</nav>
+
+<div class="container">
+
+<!-- ===================== AUSSPRACHE / PRONUNCIATION ===================== -->
+<div class="section" id="aussprache">
+<h2>🗣️ Aussprache & Töne (发音 fāyīn)</h2>
+<p>Mandarin-Chinesisch ist eine <strong>tonale Sprache</strong>. Jede Silbe wird mit einem bestimmten Ton gesprochen, der die Bedeutung verändert. Es gibt <strong>vier Haupttöne</strong> und einen <strong>neutralen Ton</strong>.</p>
+
+<h3>Die 5 Töne des Mandarin</h3>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0;">
+<div class="tone-box" onclick="speak('mā','zh-CN')">
+<div class="num">1.</div>
+<div class="sample chinese">mā 妈</div>
+<div class="desc">Hoher, gleichmässiger Ton ‾</div>
+<div class="desc">Mutter</div>
+<button class="audio-btn" style="margin-top:8px;">🔊 Anhören</button>
+</div>
+<div class="tone-box" onclick="speak('má','zh-CN')">
+<div class="num">2.</div>
+<div class="sample chinese">má 麻</div>
+<div class="desc">Steigender Ton ／</div>
+<div class="desc">Hanf</div>
+<button class="audio-btn" style="margin-top:8px;">🔊 Anhören</button>
+</div>
+<div class="tone-box" onclick="speak('mǎ','zh-CN')">
+<div class="num">3.</div>
+<div class="sample chinese">mǎ 马</div>
+<div class="desc">Fallend-steigender Ton ∨</div>
+<div class="desc">Pferd</div>
+<button class="audio-btn" style="margin-top:8px;">🔊 Anhören</button>
+</div>
+<div class="tone-box" onclick="speak('mà','zh-CN')">
+<div class="num">4.</div>
+<div class="sample chinese">mà 骂</div>
+<div class="desc">Fallender Ton ＼</div>
+<div class="desc">Schimpfen</div>
+<button class="audio-btn" style="margin-top:8px;">🔊 Anhören</button>
+</div>
+<div class="tone-box" onclick="speak('ma','zh-CN')">
+<div class="num">5.</div>
+<div class="sample chinese">ma 吗</div>
+<div class="desc">Neutraler, leichter Ton ·</div>
+<div class="desc">Fragepartikel</div>
+<button class="audio-btn" style="margin-top:8px;">🔊 Anhören</button>
+</div>
+</div>
+
+<h3>Pinyin – Das Lautschriftsystem</h3>
+<p>Pinyin ist das offizielle Romanisierungssystem für Mandarin. Es verwendet lateinische Buchstaben mit Tonzeichen über den Vokalen.</p>
+
+<h4>Anlaut (Initials / 声母 shēngmǔ)</h4>
+<div class="pinyin-chart" id="initialsChart">
+</div>
+
+<h4>Auslaut (Finals / 韵母 yùnmǔ)</h4>
+<div class="pinyin-chart" id="finalsChart">
+</div>
+
+<h3>Wichtige Aussprache-Regeln</h3>
+<div class="grammar-rule">
+<h4>Ton-Sandhi (Tonänderung)</h4>
+<ul>
+<li><strong>不 (bù)</strong> wird normalerweise im 4. Ton gesprochen. Vor einem weiteren 4. Ton wird es zum 2. Ton: <strong>bú</strong> (z.B. 不是 búshì)</li>
+<li><strong>一 (yī)</strong> vor dem 4. Ton → 2. Ton: <strong>yí</strong> (z.B. 一个 yígè). Vor 1./2./3. Ton → 4. Ton: <strong>yì</strong></li>
+<li>Zwei aufeinanderfolgende <strong>3. Töne</strong>: Der erste wird zum 2. Ton (z.B. 你好 níhǎo)</li>
+</ul>
+</div>
+<div class="grammar-rule">
+<h4>Neutrale Töne</h4>
+<p>Grammatische Partikel wie 的, 得, 了, 吗, 吧, 呢 werden im leichten neutralen Ton gesprochen.</p>
+<button class="audio-btn" onclick="speak('的得了吗吧呢','zh-CN')">🔊 Partikel anhören</button>
+</div>
+<div class="grammar-rule">
+<h4>Kolloquiale Verschmelzungen</h4>
+<ul>
+<li>这 (zhè) + 一 (yī) → oft als <strong>zhèi</strong> gesprochen</li>
+<li>那 (nà) + 一 (yī) → oft als <strong>nèi</strong> gesprochen</li>
+</ul>
+</div>
+</div>
+
+<!-- ===================== GRAMMATIK ===================== -->
+<div class="section" id="grammatik">
+<h2>📖 Chinesische Grammatik (语法 yǔfǎ)</h2>
+<p>Die chinesische Grammatik ist in vieler Hinsicht einfacher als die europäischer Sprachen: <strong>keine Konjugation</strong>, <strong>keine Deklination</strong>, <strong>kein grammatisches Geschlecht</strong>, <strong>keine Artikel</strong>. Allerdings gibt es eigene Konzepte wie Zählwörter, Aspektpartikel und spezielle Satzkonstruktionen.</p>
+
+<!-- 1. Satzstruktur -->
+<h3 class="collapsible" onclick="toggleCollapse(this)">1. Satzstruktur (句子结构)</h3>
+<div class="collapse-content open">
+<div class="grammar-rule">
+<h4>Grundstruktur: SVO (Subjekt-Verb-Objekt)</h4>
+<p>Wie im Deutschen/Englischen folgt Chinesisch der SVO-Reihenfolge:</p>
+<div class="formula">Subjekt + Verb + Objekt</div>
+<div class="example">
+<div class="cn chinese">我学中文。</div>
+<div class="py">Wǒ xué zhōngwén.</div>
+<div class="de">Ich lerne Chinesisch.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('我学中文','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>Mit Zeitangabe</h4>
+<div class="formula">Subjekt + Zeit + Verb + Objekt</div>
+<div class="example">
+<div class="cn chinese">我今天学中文。</div>
+<div class="py">Wǒ jīntiān xué zhōngwén.</div>
+<div class="de">Ich lerne heute Chinesisch.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('我今天学中文','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>Mit Ort (在 zài)</h4>
+<div class="formula">Subjekt + Zeit + 在 + Ort + Verb + Objekt</div>
+<div class="example">
+<div class="cn chinese">妈妈周末在图书馆工作十个小时。</div>
+<div class="py">Māmā zhōumò zài túshūguǎn gōngzuò shí gè xiǎoshí.</div>
+<div class="de">Mama arbeitet am Wochenende zehn Stunden in der Bibliothek.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('妈妈周末在图书馆工作十个小时','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>Topik-Kommentar-Struktur</h4>
+<p>Chinesisch ist eine <strong>Topik-prominente</strong> Sprache. Das bekannte/wichtige Thema steht am Anfang:</p>
+<div class="example">
+<div class="cn chinese">这部电影我看不懂。</div>
+<div class="py">Zhè bù diànyǐng wǒ kàn bù dǒng.</div>
+<div class="de">Diesen Film – ich verstehe ihn nicht. (Film = Topik)</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('这部电影我看不懂','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>Pro-Drop (Subjekt weglassen)</h4>
+<p>Wenn das Subjekt aus dem Kontext klar ist, kann es weggelassen werden:</p>
+<div class="example">
+<div class="cn chinese">吃了吗？</div>
+<div class="py">Chī le ma?</div>
+<div class="de">Hast (du) schon gegessen?</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('吃了吗','zh-CN')">🔊</button>
+</div>
+</div>
+</div>
+
+<!-- 2. Nomen & Artikel -->
+<h3 class="collapsible" onclick="toggleCollapse(this)">2. Nomen, Plural & Zählwörter (名词 & 量词)</h3>
+<div class="collapse-content open">
+<div class="grammar-rule">
+<h4>Keine Artikel, kein Genus, kein Plural</h4>
+<p>Chinesisch hat <strong>weder Artikel</strong> (der/die/das, ein/eine) noch <strong>grammatisches Geschlecht</strong>. Nomen verändern sich <strong>nicht</strong> für den Plural – der Kontext oder Zahlen zeigen die Menge an.</p>
+<p>Ausnahme: <strong>们 (men)</strong> kann an Pronomen oder menschliche Nomen angehängt werden: 我们 (wǒmen = wir), 朋友们 (péngyǒumen = Freunde)</p>
+</div>
+<div class="grammar-rule">
+<h4>Zählwörter / Klassifikatoren (量词 liàngcí)</h4>
+<p>Zwischen Zahl und Nomen steht <strong>immer</strong> ein Zählwort:</p>
+<div class="formula">Zahl/Demonstrativ + Zählwort + Nomen</div>
+<table class="vocab-table">
+<tr><th>Zählwort</th><th>Pinyin</th><th>Verwendung</th><th>Beispiel</th><th>🔊</th></tr>
+<tr><td class="cn-cell">个</td><td>gè</td><td>Allgemein (universell)</td><td>一个人 yí gè rén</td><td><button class="audio-btn" onclick="speak('一个人','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">本</td><td>běn</td><td>Bücher</td><td>六本书 liù běn shū</td><td><button class="audio-btn" onclick="speak('六本书','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">瓶</td><td>píng</td><td>Flaschen</td><td>一瓶酒 yì píng jiǔ</td><td><button class="audio-btn" onclick="speak('一瓶酒','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">杯</td><td>bēi</td><td>Tassen/Gläser</td><td>两杯酒 liǎng bēi jiǔ</td><td><button class="audio-btn" onclick="speak('两杯酒','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">张</td><td>zhāng</td><td>Flache Dinge</td><td>一张照片 yì zhāng zhàopiàn</td><td><button class="audio-btn" onclick="speak('一张照片','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">条</td><td>tiáo</td><td>Lange, dünne Dinge</td><td>一条蛇 yì tiáo shé</td><td><button class="audio-btn" onclick="speak('一条蛇','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">把</td><td>bǎ</td><td>Dinge mit Griff</td><td>一把刀 yì bǎ dāo</td><td><button class="audio-btn" onclick="speak('一把刀','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">件</td><td>jiàn</td><td>Kleidungsstücke</td><td>一件衬衫 yí jiàn chènshān</td><td><button class="audio-btn" onclick="speak('一件衬衫','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">双</td><td>shuāng</td><td>Paare</td><td>一双袜子 yì shuāng wàzi</td><td><button class="audio-btn" onclick="speak('一双袜子','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">次</td><td>cì</td><td>Mal (Häufigkeit)</td><td>三次 sān cì</td><td><button class="audio-btn" onclick="speak('三次','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">部</td><td>bù</td><td>Filme/Bücher</td><td>这部电影 zhè bù diànyǐng</td><td><button class="audio-btn" onclick="speak('这部电影','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">座</td><td>zuò</td><td>Grosse Objekte</td><td>一座山 yí zuò shān</td><td><button class="audio-btn" onclick="speak('一座山','zh-CN')">🔊</button></td></tr>
+</table>
+</div>
+</div>
+
+<!-- 3. Verben & Aspekt -->
+<h3 class="collapsible" onclick="toggleCollapse(this)">3. Verben & Aspektpartikel (动词 & 时态)</h3>
+<div class="collapse-content open">
+<div class="grammar-rule">
+<h4>Keine Konjugation!</h4>
+<p>Chinesische Verben bleiben <strong>immer gleich</strong> – keine Veränderung nach Person, Zahl oder Zeit. Stattdessen verwenden wir <strong>Aspektpartikel</strong>:</p>
+</div>
+<div class="grammar-rule">
+<h4>了 (le) – Abgeschlossene Handlung (Perfektiv)</h4>
+<p>Zeigt, dass eine Handlung <strong>abgeschlossen</strong> ist oder ein <strong>neuer Zustand</strong> eingetreten ist.</p>
+<div class="formula">Verb + 了</div>
+<div class="example">
+<div class="cn chinese">他们提前离开了派对。</div>
+<div class="py">Tāmen tíqián líkāi le pàiduì.</div>
+<div class="de">Sie haben die Party früh verlassen.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('他们提前离开了派对','zh-CN')">🔊</button>
+</div>
+<div class="example">
+<div class="cn chinese">妈妈来了！</div>
+<div class="py">Māma lái le!</div>
+<div class="de">Mama kommt! (Neuer Zustand)</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('妈妈来了','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>过 (guo) – Erfahrung (Experientiell)</h4>
+<p>Zeigt, dass jemand etwas <strong>erlebt/erfahren hat</strong>.</p>
+<div class="formula">Verb + 过</div>
+<div class="example">
+<div class="cn chinese">我当过兵。</div>
+<div class="py">Wǒ dāng guo bīng.</div>
+<div class="de">Ich war einmal Soldat. (Lebenserfahrung)</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('我当过兵','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>在/正在 (zài/zhèngzài) – Gerade dabei (Progressiv)</h4>
+<div class="formula">在/正在 + Verb</div>
+<div class="example">
+<div class="cn chinese">我正在挂画。</div>
+<div class="py">Wǒ zhèngzài guà huà.</div>
+<div class="de">Ich hänge gerade ein Bild auf.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('我正在挂画','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>着 (zhe) – Andauernder Zustand</h4>
+<div class="formula">Verb + 着</div>
+<div class="example">
+<div class="cn chinese">墙上挂着一幅画。</div>
+<div class="py">Qiáng shàng guà zhe yì fú huà.</div>
+<div class="de">An der Wand hängt ein Bild. (Zustand)</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('墙上挂着一幅画','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>Verb-Verdoppelung (AA / A一A)</h4>
+<p>Macht eine Handlung <strong>lockerer/kürzer</strong> – „mal kurz machen":</p>
+<div class="example">
+<div class="cn chinese">试试吧！/ 看一看。</div>
+<div class="py">Shìshi ba! / Kàn yi kàn.</div>
+<div class="de">Probier's mal! / Schau mal.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('试试吧。看一看。','zh-CN')">🔊</button>
+</div>
+</div>
+</div>
+
+<!-- 4. Verneinung -->
+<h3 class="collapsible" onclick="toggleCollapse(this)">4. Verneinung (否定 fǒudìng)</h3>
+<div class="collapse-content open">
+<div class="grammar-rule">
+<h4>不 (bù) – Allgemeine Verneinung</h4>
+<p>Verneint <strong>Gegenwart, Zukunft, Gewohnheiten</strong> und die meisten Verben/Adjektive.</p>
+<div class="formula">不 + Verb/Adjektiv</div>
+<div class="example">
+<div class="cn chinese">我不吃肉。</div><div class="py">Wǒ bù chī ròu.</div><div class="de">Ich esse kein Fleisch.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('我不吃肉','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>没/没有 (méi/méiyǒu) – Vergangenheit & 有</h4>
+<p>Verneint <strong>abgeschlossene Handlungen</strong> (ersetzt 了) und ist die <strong>einzige</strong> Verneinung für 有 (haben).</p>
+<div class="formula">没(有) + Verb</div>
+<div class="example">
+<div class="cn chinese">她没有完成她的作业。</div><div class="py">Tā méiyǒu wánchéng tā de zuòyè.</div><div class="de">Sie hat ihre Hausaufgaben nicht gemacht.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('她没有完成她的作业','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>别 (bié) – Negativer Imperativ</h4>
+<p>Für Aufforderungen: „Tu das <strong>nicht</strong>!"</p>
+<div class="formula">别 + Verb</div>
+<div class="example">
+<div class="cn chinese">别走！</div><div class="py">Bié zǒu!</div><div class="de">Geh nicht!</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('别走','zh-CN')">🔊</button>
+</div>
+</div>
+</div>
+
+<!-- 5. Fragen -->
+<h3 class="collapsible" onclick="toggleCollapse(this)">5. Frageformen (提问 tíwèn)</h3>
+<div class="collapse-content open">
+<div class="grammar-rule">
+<h4>吗 (ma) – Ja/Nein-Frage</h4>
+<p>Einfach <strong>吗</strong> am Ende einer Aussage anhängen:</p>
+<div class="example">
+<div class="cn chinese">你吃了吗？</div><div class="py">Nǐ chī le ma?</div><div class="de">Hast du gegessen?</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('你吃了吗','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>A-nicht-A-Frage</h4>
+<p>Verb + 不/没 + Verb wiederholen:</p>
+<div class="formula">Verb + 不 + Verb?</div>
+<div class="example">
+<div class="cn chinese">你吃不吃？</div><div class="py">Nǐ chī bu chī?</div><div class="de">Isst du oder nicht?</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('你吃不吃','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>W-Fragen</h4>
+<p>Das Fragewort steht <strong>genau dort, wo die Antwort stehen würde</strong>:</p>
+<table class="vocab-table">
+<tr><th>Fragewort</th><th>Pinyin</th><th>Bedeutung</th><th>Beispiel</th><th>🔊</th></tr>
+<tr><td class="cn-cell">谁</td><td>shéi</td><td>Wer</td><td>谁要薯条？</td><td><button class="audio-btn" onclick="speak('谁要薯条','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">什么</td><td>shénme</td><td>Was</td><td>你叫什么名字？</td><td><button class="audio-btn" onclick="speak('你叫什么名字','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">哪里</td><td>nǎlǐ</td><td>Wo</td><td>厕所在哪里？</td><td><button class="audio-btn" onclick="speak('厕所在哪里','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">什么时候</td><td>shénme shíhòu</td><td>Wann</td><td>你什么时候离开？</td><td><button class="audio-btn" onclick="speak('你什么时候离开','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">怎么</td><td>zěnme</td><td>Wie</td><td>你怎么去？</td><td><button class="audio-btn" onclick="speak('你怎么去','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">为什么</td><td>wèishénme</td><td>Warum</td><td>你为什么学中文？</td><td><button class="audio-btn" onclick="speak('你为什么学中文','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">多少/几</td><td>duōshǎo/jǐ</td><td>Wie viel(e)</td><td>这个多少钱？</td><td><button class="audio-btn" onclick="speak('这个多少钱','zh-CN')">🔊</button></td></tr>
+</table>
+</div>
+<div class="grammar-rule">
+<h4>呢 (ne) – „Und du?" / „Wo ist...?"</h4>
+<div class="example">
+<div class="cn chinese">我不吃肉。你呢？</div><div class="py">Wǒ bù chī ròu. Nǐ ne?</div><div class="de">Ich esse kein Fleisch. Und du?</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('我不吃肉。你呢？','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>吧 (ba) – Bestätigung erbitten / Vorschlag</h4>
+<div class="example">
+<div class="cn chinese">今天是最后期限，对吧？</div><div class="py">Jīntiān shì zuìhòu qīxiàn, duì ba?</div><div class="de">Heute ist die Deadline, richtig?</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('今天是最后期限，对吧','zh-CN')">🔊</button>
+</div>
+</div>
+</div>
+
+<!-- 6. Adjektive & Vergleich -->
+<h3 class="collapsible" onclick="toggleCollapse(this)">6. Adjektive & Vergleiche (形容词 & 比较)</h3>
+<div class="collapse-content open">
+<div class="grammar-rule">
+<h4>Prädikative Adjektive mit 很 (hěn)</h4>
+<p>Adjektive funktionieren in Chinesisch <strong>wie Verben</strong>. Kein „sein" nötig. 很 dient als Bindeglied:</p>
+<div class="formula">Subjekt + 很 + Adjektiv</div>
+<div class="example">
+<div class="cn chinese">天空很蓝。</div><div class="py">Tiānkōng hěn lán.</div><div class="de">Der Himmel ist blau.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('天空很蓝','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>Attributive Adjektive mit 的 (de)</h4>
+<div class="formula">Adjektiv + 的 + Nomen</div>
+<div class="example">
+<div class="cn chinese">这么小的脚！</div><div class="py">Zhème xiǎo de jiǎo!</div><div class="de">Was für winzige Füsse!</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('这么小的脚','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>又...又... – „sowohl...als auch..."</h4>
+<div class="formula">又 + Adj.1 + 又 + Adj.2</div>
+<div class="example">
+<div class="cn chinese">他又大又高。</div><div class="py">Tā yòu dà yòu gāo.</div><div class="de">Er ist gross und stark.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('他又大又高','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>比 (bǐ) – Vergleich</h4>
+<div class="formula">A + 比 + B + Adjektiv</div>
+<div class="example">
+<div class="cn chinese">他比我高。</div><div class="py">Tā bǐ wǒ gāo.</div><div class="de">Er ist grösser als ich.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('他比我高','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>最 (zuì) – Superlativ</h4>
+<div class="formula">最 + Adjektiv</div>
+<div class="example">
+<div class="cn chinese">她是最聪明的学生。</div><div class="py">Tā shì zuì cōngmíng de xuéshēng.</div><div class="de">Sie ist die klügste Schülerin.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('她是最聪明的学生','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>越...越... – „Je mehr...desto..."</h4>
+<div class="formula">越 + A + 越 + B</div>
+<div class="example">
+<div class="cn chinese">越学越有趣。</div><div class="py">Yuè xué yuè yǒuqù.</div><div class="de">Je mehr man lernt, desto interessanter wird es.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('越学越有趣','zh-CN')">🔊</button>
+</div>
+</div>
+</div>
+
+<!-- 7. 是 und 在 -->
+<h3 class="collapsible" onclick="toggleCollapse(this)">7. „Sein" – 是 (shì) und 在 (zài)</h3>
+<div class="collapse-content open">
+<div class="grammar-rule">
+<h4>是 (shì) – Identität (Nomen = Nomen)</h4>
+<div class="formula">Nomen + 是 + Nomen</div>
+<div class="example">
+<div class="cn chinese">他是外国人。</div><div class="py">Tā shì wàiguórén.</div><div class="de">Er ist ein Ausländer.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('他是外国人','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>在 (zài) – Ort/Position</h4>
+<div class="formula">Nomen + 在 + Ort</div>
+<div class="example">
+<div class="cn chinese">她在医院。</div><div class="py">Tā zài yīyuàn.</div><div class="de">Sie ist im Krankenhaus.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('她在医院','zh-CN')">🔊</button>
+</div>
+</div>
+</div>
+
+<!-- 8. 把 & 被 -->
+<h3 class="collapsible" onclick="toggleCollapse(this)">8. 把-Konstruktion & 被-Passiv (把字句 & 被字句)</h3>
+<div class="collapse-content open">
+<div class="grammar-rule">
+<h4>把 (bǎ) – Aktiv mit Fokus auf das Objekt</h4>
+<p>Betont, <strong>was mit dem Objekt geschieht</strong>. Das Objekt muss bekannt sein, und das Verb braucht ein Ergebnis/Komplement.</p>
+<div class="formula">Subjekt + 把 + Objekt + Verb + Ergebnis</div>
+<div class="example">
+<div class="cn chinese">她把钱包从口袋里拿了出来。</div>
+<div class="py">Tā bǎ qiánbāo cóng kǒudài lǐ ná le chūlái.</div>
+<div class="de">Sie hat die Geldbörse aus der Tasche herausgenommen.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('她把钱包从口袋里拿了出来','zh-CN')">🔊</button>
+</div>
+<div class="example">
+<div class="cn chinese">我把盘子打破了。</div>
+<div class="py">Wǒ bǎ pánzi dǎ pò le.</div>
+<div class="de">Ich habe den Teller zerbrochen.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('我把盘子打破了','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>被 (bèi) – Passiv</h4>
+<p>Passivkonstruktion, oft mit dem Beigeschmack von etwas <strong>Unerwünschtem</strong>.</p>
+<div class="formula">Empfänger + 被 + Handelnder + Verb + Komplement</div>
+<div class="example">
+<div class="cn chinese">我们被他骂了。</div>
+<div class="py">Wǒmen bèi tā mà le.</div>
+<div class="de">Wir wurden von ihm ausgeschimpft.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('我们被他骂了','zh-CN')">🔊</button>
+</div>
+</div>
+</div>
+
+<!-- 9. Komplemente -->
+<h3 class="collapsible" onclick="toggleCollapse(this)">9. Komplemente (补语 bǔyǔ)</h3>
+<div class="collapse-content open">
+<div class="grammar-rule">
+<h4>Resultativkomplemente</h4>
+<p>Ein zweites Verb zeigt das <strong>Ergebnis</strong> der Handlung:</p>
+<table class="vocab-table">
+<tr><th>Chinesisch</th><th>Pinyin</th><th>Bedeutung</th><th>🔊</th></tr>
+<tr><td class="cn-cell">听懂</td><td>tīng dǒng</td><td>hören und verstehen</td><td><button class="audio-btn" onclick="speak('听懂','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">听得懂</td><td>tīng de dǒng</td><td>verstehen können</td><td><button class="audio-btn" onclick="speak('听得懂','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">听不懂</td><td>tīng bù dǒng</td><td>nicht verstehen können</td><td><button class="audio-btn" onclick="speak('听不懂','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">买不起</td><td>mǎi bù qǐ</td><td>sich nicht leisten können</td><td><button class="audio-btn" onclick="speak('买不起','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">受不了</td><td>shòu bù liǎo</td><td>nicht ertragen können</td><td><button class="audio-btn" onclick="speak('受不了','zh-CN')">🔊</button></td></tr>
+</table>
+</div>
+<div class="grammar-rule">
+<h4>Gradkomplement mit 得 (de)</h4>
+<div class="formula">Verb + 得 + Beschreibung</div>
+<div class="example">
+<div class="cn chinese">老人开得很慢。</div><div class="py">Lǎorén kāi de hěn màn.</div><div class="de">Der alte Mann fährt sehr langsam.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('老人开得很慢','zh-CN')">🔊</button>
+</div>
+</div>
+<div class="grammar-rule">
+<h4>Richtungskomplemente</h4>
+<p>去 (qù) = weg vom Sprecher, 来 (lái) = zum Sprecher hin</p>
+<div class="example">
+<div class="cn chinese">他走上来了。</div><div class="py">Tā zǒu shàng lái le.</div><div class="de">Er kam herauf (zu mir).</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('他走上来了','zh-CN')">🔊</button>
+</div>
+</div>
+</div>
+
+<!-- 10. Konjunktionen -->
+<h3 class="collapsible" onclick="toggleCollapse(this)">10. Konjunktionen & Verbindungswörter (连词 liáncí)</h3>
+<div class="collapse-content open">
+<div class="grammar-rule">
+<table class="vocab-table">
+<tr><th>Chinesisch</th><th>Pinyin</th><th>Bedeutung</th><th>🔊</th></tr>
+<tr><td class="cn-cell">和</td><td>hé</td><td>und</td><td><button class="audio-btn" onclick="speak('和','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">但是</td><td>dànshì</td><td>aber</td><td><button class="audio-btn" onclick="speak('但是','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">或者</td><td>huòzhě</td><td>oder (Aussage)</td><td><button class="audio-btn" onclick="speak('或者','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">还是</td><td>háishì</td><td>oder (Frage)</td><td><button class="audio-btn" onclick="speak('还是','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">因为...所以</td><td>yīnwèi...suǒyǐ</td><td>weil...deshalb</td><td><button class="audio-btn" onclick="speak('因为所以','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">虽然...还是</td><td>suīrán...háishì</td><td>obwohl...trotzdem</td><td><button class="audio-btn" onclick="speak('虽然还是','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">不但...而且</td><td>búdàn...érqiě</td><td>nicht nur...sondern auch</td><td><button class="audio-btn" onclick="speak('不但而且','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">如果</td><td>rúguǒ</td><td>wenn/falls</td><td><button class="audio-btn" onclick="speak('如果','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">一边...一边</td><td>yībiān...yībiān</td><td>während...gleichzeitig</td><td><button class="audio-btn" onclick="speak('一边一边','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">越...越...</td><td>yuè...yuè...</td><td>je mehr...desto mehr</td><td><button class="audio-btn" onclick="speak('越越','zh-CN')">🔊</button></td></tr>
+</table>
+<div class="example">
+<div class="cn chinese">因为今天我生病了，所以我没有去上班。</div>
+<div class="py">Yīnwèi jīntiān wǒ shēngbìng le, suǒyǐ wǒ méiyǒu qù shàngbān.</div>
+<div class="de">Weil ich heute krank bin, bin ich nicht zur Arbeit gegangen.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('因为今天我生病了，所以我没有去上班','zh-CN')">🔊</button>
+</div>
+</div>
+</div>
+
+<!-- 11. Modalverben -->
+<h3 class="collapsible" onclick="toggleCollapse(this)">11. Modalverben (能愿动词 néngyuàn dòngcí)</h3>
+<div class="collapse-content open">
+<div class="grammar-rule">
+<table class="vocab-table">
+<tr><th>Chinesisch</th><th>Pinyin</th><th>Bedeutung</th><th>Beispiel</th><th>🔊</th></tr>
+<tr><td class="cn-cell">能</td><td>néng</td><td>können (Möglichkeit)</td><td>我能帮你。</td><td><button class="audio-btn" onclick="speak('我能帮你','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">会</td><td>huì</td><td>können (Fähigkeit)</td><td>他会说中文。</td><td><button class="audio-btn" onclick="speak('他会说中文','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">可以</td><td>kěyǐ</td><td>dürfen/können</td><td>我可以试穿吗？</td><td><button class="audio-btn" onclick="speak('我可以试穿吗','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">要</td><td>yào</td><td>wollen/müssen</td><td>我要学中文。</td><td><button class="audio-btn" onclick="speak('我要学中文','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">应该</td><td>yīnggāi</td><td>sollen</td><td>你应该休息。</td><td><button class="audio-btn" onclick="speak('你应该休息','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">必须</td><td>bìxū</td><td>müssen</td><td>你必须去。</td><td><button class="audio-btn" onclick="speak('你必须去','zh-CN')">🔊</button></td></tr>
+<tr><td class="cn-cell">敢</td><td>gǎn</td><td>sich trauen</td><td>你敢吗？</td><td><button class="audio-btn" onclick="speak('你敢吗','zh-CN')">🔊</button></td></tr>
+</table>
+</div>
+</div>
+
+<!-- 12. 是...的 -->
+<h3 class="collapsible" onclick="toggleCollapse(this)">12. Die 是...的 Konstruktion (Betonung)</h3>
+<div class="collapse-content open">
+<div class="grammar-rule">
+<p>Betont <strong>wann, wo, wie</strong> eine bereits abgeschlossene Handlung stattfand:</p>
+<div class="formula">Subjekt + 是 + [betonte Info] + Verb + 的</div>
+<div class="example">
+<div class="cn chinese">他是昨天来的。</div><div class="py">Tā shì zuótiān lái de.</div><div class="de">Es war gestern, dass er kam.</div>
+<button class="audio-btn" onclick="event.stopPropagation();speak('他是昨天来的','zh-CN')">🔊</button>
+</div>
+</div>
+</div>
+
+</div><!-- Ende Grammatik -->
+
+<!-- ===================== WORTSCHATZ ===================== -->
+<div class="section" id="wortschatz">
+<h2>📚 Wortschatz (词汇 cíhuì)</h2>
+<p>Klicke auf ein Thema, um den Wortschatz anzuzeigen. Jedes Wort hat einen 🔊-Button zum Anhören.</p>
+
+<div class="topic-tab-container" id="topicTabs">
+<div class="topic-tab active" onclick="showTopic('greetings')">👋 Begrüssung</div>
+<div class="topic-tab" onclick="showTopic('numbers')">🔢 Zahlen</div>
+<div class="topic-tab" onclick="showTopic('pronouns')">🧍 Pronomen</div>
+<div class="topic-tab" onclick="showTopic('family')">👨‍👩‍👧 Familie</div>
+<div class="topic-tab" onclick="showTopic('food')">🍜 Essen & Trinken</div>
+<div class="topic-tab" onclick="showTopic('time')">⏰ Zeit & Tage</div>
+<div class="topic-tab" onclick="showTopic('colors')">🎨 Farben</div>
+<div class="topic-tab" onclick="showTopic('body')">🏥 Körper & Gesundheit</div>
+<div class="topic-tab" onclick="showTopic('feelings')">😊 Gefühle</div>
+<div class="topic-tab" onclick="showTopic('clothes')">👗 Kleidung & Einkaufen</div>
+<div class="topic-tab" onclick="showTopic('places')">📍 Orte & Richtungen</div>
+<div class="topic-tab" onclick="showTopic('weather')">🌤️ Wetter & Jahreszeiten</div>
+<div class="topic-tab" onclick="showTopic('hobbies')">⚽ Hobbys</div>
+<div class="topic-tab" onclick="showTopic('work')">💼 Arbeit & Berufe</div>
+<div class="topic-tab" onclick="showTopic('animals')">🐼 Tiere</div>
+<div class="topic-tab" onclick="showTopic('verbs')">🏃 Wichtige Verben</div>
+<div class="topic-tab" onclick="showTopic('nature')">🌿 Natur</div>
+<div class="topic-tab" onclick="showTopic('objects')">📦 Alltagsgegenstände</div>
+</div>
+
+<div id="topicContent"></div>
+</div>
+
+<!-- ===================== SÄTZE ===================== -->
+<div class="section" id="saetze">
+<h2>✍️ Wichtige Sätze (重要句子 zhòngyào jùzi)</h2>
+<p>Die wichtigsten Sätze für den Alltag – mit Aussprache:</p>
+
+<h3>🗣️ Grundlegende Sätze</h3>
+<div id="sentencesBasic"></div>
+
+<h3>🛒 Einkaufen & Reisen</h3>
+<div id="sentencesShopping"></div>
+
+<h3>📝 Grammatik in Aktion</h3>
+<div id="sentencesGrammar"></div>
+</div>
+
+<!-- ===================== LERNKARTEN ===================== -->
+<div class="section" id="lernkarten">
+<h2>🃏 Lernkarten (学习卡片 xuéxí kǎpiàn)</h2>
+<p>Lerne Vokabeln in <strong>beide Richtungen</strong>: Deutsch → Chinesisch und Chinesisch → Deutsch. Klicke auf die Karte zum Umdrehen.</p>
+
+<div class="fc-mode">
+<label><input type="radio" name="fcDir" value="cn-de" checked onchange="resetFlashcards()"><span>🇨🇳→🇩🇪 Chinesisch → Deutsch</span></label>
+<label><input type="radio" name="fcDir" value="de-cn" onchange="resetFlashcards()"><span>🇩🇪→🇨🇳 Deutsch → Chinesisch</span></label>
+</div>
+<div style="text-align:center;margin:10px 0;">
+<label style="color:#a0a0c0;font-size:0.9rem;">Thema:
+<select id="fcTopicSelect" onchange="resetFlashcards()" style="background:var(--cn-card2);color:#fff;border:1px solid rgba(255,255,255,0.1);padding:6px 12px;border-radius:8px;margin-left:8px;">
+</select></label>
+<label style="color:#a0a0c0;font-size:0.9rem;margin-left:15px;"><input type="checkbox" id="fcShuffle" onchange="resetFlashcards()"> 🔀 Mischen</label>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="fcProgress" style="width:0%"></div></div>
+<div class="fc-counter" id="fcCounter">Karte 1 von 1</div>
+
+<div class="flashcard-area">
+<div class="flashcard" id="flashcard" onclick="flipCard()">
+<div class="flashcard-face flashcard-front">
+<div class="big" id="fcFrontBig"></div>
+<div class="sub" id="fcFrontSub"></div>
+<button class="audio-btn" id="fcFrontAudio" onclick="event.stopPropagation();" style="margin-top:15px;">🔊 Anhören</button>
+</div>
+<div class="flashcard-face flashcard-back">
+<div class="big" id="fcBackBig"></div>
+<div class="sub" id="fcBackSub"></div>
+<button class="audio-btn" id="fcBackAudio" onclick="event.stopPropagation();" style="margin-top:15px;">🔊 Anhören</button>
+</div>
+</div>
+</div>
+
+<div class="fc-controls">
+<button class="fc-btn prev" onclick="prevCard()">⬅ Zurück</button>
+<button class="fc-btn next" onclick="nextCard()">Weiter ➡</button>
+</div>
+</div>
+
+<!-- ===================== QUIZ ===================== -->
+<div class="section" id="quiz">
+<h2>🧠 Quiz (测试 cèshì)</h2>
+<p>Teste dein Wissen! Wähle die richtige Übersetzung.</p>
+<div style="text-align:center;margin:15px 0;">
+<label style="color:#a0a0c0;">Thema:
+<select id="quizTopicSelect" style="background:var(--cn-card2);color:#fff;border:1px solid rgba(255,255,255,0.1);padding:6px 12px;border-radius:8px;">
+</select></label>
+<button class="fc-btn next" onclick="startQuiz()" style="margin-left:15px;">Quiz starten 🚀</button>
+</div>
+<div id="quizArea"></div>
+<div class="fc-counter" id="quizScore" style="font-size:1.1rem;"></div>
+</div>
+
+<!-- ===================== SUCHE ===================== -->
+<div class="section" id="suche">
+<h2>🔍 Wortschatz-Suche</h2>
+<input type="text" class="search-box" id="searchInput" placeholder="Suche nach Deutsch, Pinyin oder Chinesisch..." oninput="searchVocab()">
+<div id="searchResults" style="margin-top:15px;"></div>
+</div>
+
+<!-- ===================== REFERENZEN ===================== -->
+<div class="section" id="referenzen">
+<h2>📋 Referenzen & Quellen</h2>
+<p>Die folgenden Ressourcen wurden zur Erstellung dieser Lernseite recherchiert und verwendet:</p>
+
+<h3>📖 Grammatik-Referenzen</h3>
+<ul class="ref-list">
+<li>🌐 <a href="https://www.fluentu.com/blog/chinese/chinese-grammar-guide/" target="_blank">FluentU – Chinese Grammar: The Complete Guide to 15 Core Elements</a> – Umfassende Grammatikübersicht mit SVO-Struktur, Zählwörtern, Partikeln und 把-Konstruktion</li>
+<li>🌐 <a href="https://en.wikipedia.org/wiki/Chinese_grammar" target="_blank">Wikipedia – Chinese Grammar</a> – Wissenschaftliche Übersicht: Satzstruktur, Klassifikatoren, Aspektmarker, Pronomen, 把/被-Konstruktionen, Topik-Kommentar-Struktur</li>
+<li>🌐 <a href="https://flexiclasses.com/chinese-grammar-bank/sentence-structure/" target="_blank">Flexi Classes – Chinese Sentence Structure</a> – SVO-Grundstruktur, Zeitangaben, Ortsangaben und logischer Satzaufbau</li>
+<li>🌐 <a href="https://www.lindamandarin.com.sg/chinese-grammar-guide-for-beginners/" target="_blank">Linda Mandarin – Chinese Grammar Guide for Beginners</a> – Anfängerfreundliche Grammatikerklärungen</li>
+<li>🌐 <a href="https://mandarinbean.com/grammar-points/" target="_blank">MandarinBean – Chinese Grammar with Interactive Exercises</a> – 把-Sätze, 被-Passiv und interaktive Übungen</li>
+<li>🌐 <a href="https://laoshi.io/grammar/en/" target="_blank">Laoshi.io – Chinese Grammar</a> – Wortarten, Satzstrukturen und kulturelle Einflüsse</li>
+<li>📚 <em>Modern Mandarin Chinese Grammar: A Practical Guide</em> – Claudia Ross & Jing-heng Sheng Ma (Routledge) – empfohlenes Nachschlagewerk</li>
+</ul>
+
+<h3>📚 Wortschatz-Referenzen</h3>
+<ul class="ref-list">
+<li>🌐 <a href="https://goeastmandarin.com/chinese-words-vocabulary-topics/" target="_blank">GoEast Mandarin – 200 Most Useful Chinese Words by Topic</a> – Thematisch organisierte Vokabellisten mit Pinyin und HSK-Referenz</li>
+<li>🌐 <a href="https://www.fluentu.com/blog/chinese/learn-mandarin-chinese-vocabulary-word-phrases-list/" target="_blank">FluentU – 200+ Essential Chinese Words and Phrases</a> – Wichtige Alltagsvokabeln: Begrüssung, Essen, Einkaufen, Farben, Zahlen, Familie, Gefühle</li>
+<li>🌐 <a href="https://www.digmandarin.com/best-chinese-language-learning-apps.html" target="_blank">DigMandarin – Best Chinese Language Learning Apps 2025</a> – App-Empfehlungen für weiteres Lernen</li>
+</ul>
+
+<h3>🗣️ Aussprache-Referenzen</h3>
+<ul class="ref-list">
+<li>🌐 <a href="https://chinesepod.com/tools/pronunciation/section/17" target="_blank">ChinesePod – Tones | Chinese Pronunciation</a> – Detaillierte Erklärung der vier Mandarin-Töne</li>
+<li>🌐 <a href="https://www.hackingchinese.com/the-hacking-chinese-guide-to-mandarin-tones/" target="_blank">Hacking Chinese – Guide to Mandarin Tones</a> – Praxisorientierter Ton-Leitfaden</li>
+<li>🌐 <a href="https://yoyochinese.com/chinese-learning-tools/Mandarin-Chinese-pronunciation-lesson/pinyin-chart-table" target="_blank">Yoyo Chinese – Interactive Pinyin Chart</a> – Interaktive Pinyin-Tabelle mit Audio</li>
+<li>🌐 <a href="https://www.digmandarin.com/chinese-pronunciation-guide.html" target="_blank">DigMandarin – Chinese Pronunciation: Complete Guide</a> – Umfassende Aussprache-Einführung</li>
+<li>🌐 <a href="https://en.wikipedia.org/wiki/Pinyin" target="_blank">Wikipedia – Pinyin</a> – Geschichte und System des Pinyin</li>
+<li>🌐 <a href="https://migaku.com/blog/chinese/pinyin-tone-marks" target="_blank">Migaku – Pinyin Tone Marks Rules</a> – Regeln für Tonzeichen-Platzierung</li>
+</ul>
+
+<h3>🔊 Audio-Technologie</h3>
+<ul class="ref-list">
+<li>🌐 <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API" target="_blank">MDN Web Docs – Web Speech API</a> – Die auf dieser Seite verwendete Browser-API für Text-to-Speech</li>
+<li>🌐 <a href="https://stackoverflow.com/questions/51662900/chinese-text-plays-once-with-web-speech-api" target="_blank">StackOverflow – Web Speech API mit Chinesisch</a> – Technische Implementierungshinweise</li>
+</ul>
+
+<h3>📖 Weiterführende Lernressourcen</h3>
+<ul class="ref-list">
+<li>🌐 <a href="https://www.hackingchinese.com/the-best-podcasts-for-learning-chinese/" target="_blank">Hacking Chinese – Best Podcasts for Learning Chinese 2025</a></li>
+<li>🌐 <a href="https://blog.thelinguist.com/how-to-learn-chinese/" target="_blank">LingQ/The Linguist – How to Learn Chinese (Mandarin)</a></li>
+<li>🌐 <a href="https://refold.la/how-to-learn-mandarin/" target="_blank">Refold – How to Learn Mandarin</a></li>
+<li>🌐 <a href="https://chinese.stackexchange.com/questions/1120/resources-for-learning-mandarin-chinese" target="_blank">Chinese Stack Exchange – Resources for Learning Mandarin</a></li>
+<li>🌐 <a href="https://preply.com/en/blog/chinese-travel-phrases/" target="_blank">Preply – 50 Essential Chinese Travel Phrases</a></li>
+<li>📱 <strong>HelloChinese</strong> – App für interaktives Lernen (iOS/Android)</li>
+<li>📱 <strong>Pleco</strong> – Das beste Chinesisch-Wörterbuch (iOS/Android)</li>
+<li>📱 <strong>Anki</strong> – Karteikarten-App mit SRS (Spaced Repetition System)</li>
+</ul>
+</div>
+
+<footer style="text-align:center;padding:40px 20px;color:#555;font-size:0.85rem;">
+<p>🇨🇳 中文学习 – Erstellt mit ❤️ für das Chinesisch-Lernen | Audio: Web Speech API</p>
+<p style="margin-top:8px;">Tipp: Für die beste Audio-Erfahrung verwende <strong>Google Chrome</strong> oder <strong>Microsoft Edge</strong>.</p>
+</footer>
+
+</div><!-- container -->
+
+<script>
+// ========== WEB SPEECH API ==========
+let synth = window.speechSynthesis;
+let zhVoice = null;
+
+function loadVoices(){
+  let voices = synth.getVoices();
+  for(let v of voices){
+    if(v.lang.startsWith('zh')){zhVoice=v;break;}
+  }
+}
+loadVoices();
+if(synth.onvoiceschanged !== undefined) synth.onvoiceschanged = loadVoices;
+
+function speak(text, lang='zh-CN'){
+  synth.cancel();
+  let u = new SpeechSynthesisUtterance(text);
+  u.lang = lang;
+  u.rate = 0.85;
+  u.pitch = 1;
+  if(zhVoice && lang.startsWith('zh')) u.voice = zhVoice;
+  synth.speak(u);
+}
+
+function speakDE(text){
+  synth.cancel();
+  let u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.9;
+  synth.speak(u);
+}
+
+// ========== PINYIN CHARTS ==========
+const initials = ['b','p','m','f','d','t','n','l','g','k','h','j','q','x','zh','ch','sh','r','z','c','s','y','w'];
+const finals = ['a','o','e','i','u','ü','ai','ei','ao','ou','an','en','ang','eng','ong','ia','ie','iu','ian','in','iang','ing','iong','ua','uo','uai','ui','uan','un','uang','üe','üan','ün'];
+
+function buildChart(id,arr){
+  let el=document.getElementById(id);
+  arr.forEach(s=>{
+    let d=document.createElement('div');
+    d.className='pinyin-cell';
+    d.textContent=s;
+    d.onclick=()=>speak(s,'zh-CN');
+    el.appendChild(d);
+  });
+}
+buildChart('initialsChart',initials);
+buildChart('finalsChart',finals);
+
+// ========== VOCABULARY DATA ==========
+const vocabData = {
+greetings: {name:'👋 Begrüssung',words:[
+['你好','nǐ hǎo','Hallo'],['你好吗','nǐ hǎo ma','Wie geht es dir?'],['我很好','wǒ hěn hǎo','Mir geht es gut'],['谢谢','xiè xie','Danke'],['不客气','bú kè qi','Bitte (Gern geschehen)'],['对不起','duì bù qǐ','Entschuldigung'],['没关系','méi guān xi','Macht nichts'],['再见','zài jiàn','Auf Wiedersehen'],['早上好','zǎo shang hǎo','Guten Morgen'],['晚上好','wǎn shang hǎo','Guten Abend'],['晚安','wǎn ān','Gute Nacht'],['请','qǐng','Bitte (Aufforderung)'],['不好意思','bù hǎo yì si','Entschuldigung (leicht)'],['你叫什么名字','nǐ jiào shén me míng zì','Wie heisst du?'],['我叫...','wǒ jiào...','Ich heisse...'],['很高兴认识你','hěn gāo xìng rèn shi nǐ','Freut mich, dich kennenzulernen'],['你吃了吗','nǐ chī le ma','Hast du schon gegessen? (Begrüssung)'],['加油','jiā yóu','Gib Gas! / Viel Erfolg!']]},
+
+numbers: {name:'🔢 Zahlen',words:[
+['零','líng','0'],['一','yī','1'],['二','èr','2'],['三','sān','3'],['四','sì','4'],['五','wǔ','5'],['六','liù','6'],['七','qī','7'],['八','bā','8'],['九','jiǔ','9'],['十','shí','10'],['十一','shí yī','11'],['十五','shí wǔ','15'],['二十','èr shí','20'],['五十','wǔ shí','50'],['一百','yī bǎi','100'],['一千','yī qiān','1.000'],['一万','yí wàn','10.000'],['两','liǎng','2 (mit Zählwort)'],['第一','dì yī','Erster'],['第二','dì èr','Zweiter'],['第三','dì sān','Dritter']]},
+
+pronouns: {name:'🧍 Pronomen',words:[
+['我','wǒ','ich/mich'],['你','nǐ','du/dich'],['他','tā','er/ihn'],['她','tā','sie/ihr'],['它','tā','es'],['我们','wǒ men','wir/uns'],['你们','nǐ men','ihr/euch'],['他们','tā men','sie (Plural)'],['您','nín','Sie (höflich)'],['自己','zì jǐ','selbst'],['这','zhè','dies(er/e/es)'],['那','nà','jene(r/s)'],['这个','zhè ge','dieses (hier)'],['那个','nà ge','jenes (dort)'],['这些','zhè xiē','diese (Plural)'],['那些','nà xiē','jene (Plural)']]},
+
+family: {name:'👨‍👩‍👧 Familie',words:[
+['家人','jiā rén','Familie'],['妈妈','mā ma','Mama'],['爸爸','bà ba','Papa'],['母亲','mǔ qīn','Mutter (formal)'],['父亲','fù qīn','Vater (formal)'],['哥哥','gē ge','Älterer Bruder'],['弟弟','dì di','Jüngerer Bruder'],['姐姐','jiě jie','Ältere Schwester'],['妹妹','mèi mei','Jüngere Schwester'],['兄弟姐妹','xiōng dì jiě mèi','Geschwister'],['丈夫','zhàng fū','Ehemann'],['妻子','qī zi','Ehefrau'],['孩子','hái zi','Kind'],['儿子','ér zi','Sohn'],['女儿','nǚ ér','Tochter'],['祖父母','zǔ fù mǔ','Grosseltern'],['爷爷','yé ye','Grossvater (väterlich)'],['奶奶','nǎi nai','Grossmutter (väterlich)'],['亲戚','qīn qi','Verwandte'],['朋友','péng yǒu','Freund/in'],['男朋友','nán péng yǒu','Freund (Partner)'],['女朋友','nǚ péng yǒu','Freundin (Partnerin)'],['同学','tóng xué','Klassenkamerad/in'],['同事','tóng shì','Kollege/in']]},
+
+food: {name:'🍜 Essen & Trinken',words:[
+['食物','shí wù','Essen/Nahrung'],['早饭','zǎo fàn','Frühstück'],['午饭','wǔ fàn','Mittagessen'],['晚饭','wǎn fàn','Abendessen'],['饭','fàn','Reis/Mahlzeit'],['面','miàn','Nudeln'],['饺子','jiǎo zi','Teigtaschen'],['汤','tāng','Suppe'],['鸡肉','jī ròu','Hühnerfleisch'],['猪肉','zhū ròu','Schweinefleisch'],['牛肉','niú ròu','Rindfleisch'],['羊肉','yáng ròu','Lammfleisch'],['海鲜','hǎi xiān','Meeresfrüchte'],['鸡蛋','jī dàn','Eier'],['豆腐','dòu fǔ','Tofu'],['蔬菜','shū cài','Gemüse'],['水果','shuǐ guǒ','Obst'],['西瓜','xī guā','Wassermelone'],['面包','miàn bāo','Brot'],['蛋糕','dàn gāo','Kuchen'],['冰淇淋','bīng qí lín','Eiscreme'],['水','shuǐ','Wasser'],['茶','chá','Tee'],['咖啡','kā fēi','Kaffee'],['牛奶','niú nǎi','Milch'],['啤酒','pí jiǔ','Bier'],['葡萄酒','pú táo jiǔ','Wein'],['果汁','guǒ zhī','Saft'],['糖','táng','Zucker'],['盐','yán','Salz'],['辣','là','Scharf'],['甜','tián','Süss'],['酸','suān','Sauer'],['苦','kǔ','Bitter']]},
+
+time: {name:'⏰ Zeit & Tage',words:[
+['今天','jīn tiān','Heute'],['明天','míng tiān','Morgen'],['昨天','zuó tiān','Gestern'],['现在','xiàn zài','Jetzt'],['小时','xiǎo shí','Stunde'],['分钟','fēn zhōng','Minute'],['年','nián','Jahr'],['月','yuè','Monat'],['星期','xīng qī','Woche'],['星期一','xīng qī yī','Montag'],['星期二','xīng qī èr','Dienstag'],['星期三','xīng qī sān','Mittwoch'],['星期四','xīng qī sì','Donnerstag'],['星期五','xīng qī wǔ','Freitag'],['星期六','xīng qī liù','Samstag'],['星期天','xīng qī tiān','Sonntag'],['一月','yī yuè','Januar'],['二月','èr yuè','Februar'],['三月','sān yuè','März'],['四月','sì yuè','April'],['五月','wǔ yuè','Mai'],['六月','liù yuè','Juni'],['七月','qī yuè','Juli'],['八月','bā yuè','August'],['九月','jiǔ yuè','September'],['十月','shí yuè','Oktober'],['十一月','shí yī yuè','November'],['十二月','shí èr yuè','Dezember'],['早上','zǎo shang','Morgen (Tageszeit)'],['中午','zhōng wǔ','Mittag'],['下午','xià wǔ','Nachmittag'],['晚上','wǎn shang','Abend']]},
+
+colors: {name:'🎨 Farben',words:[
+['颜色','yán sè','Farbe'],['红色','hóng sè','Rot'],['蓝色','lán sè','Blau'],['绿色','lǜ sè','Grün'],['黄色','huáng sè','Gelb'],['白色','bái sè','Weiss'],['黑色','hēi sè','Schwarz'],['橙色','chéng sè','Orange'],['紫色','zǐ sè','Lila'],['粉红色','fěn hóng sè','Rosa'],['棕色','zōng sè','Braun'],['灰色','huī sè','Grau']]},
+
+body: {name:'🏥 Körper & Gesundheit',words:[
+['身体','shēn tǐ','Körper'],['头','tóu','Kopf'],['头发','tóu fà','Haare'],['眼睛','yǎn jīng','Augen'],['耳朵','ěr duo','Ohren'],['鼻子','bí zi','Nase'],['嘴巴','zuǐ ba','Mund'],['手','shǒu','Hand'],['胳膊','gē bo','Arm'],['腿','tuǐ','Bein'],['脚','jiǎo','Fuss'],['肚子','dǔ zi','Bauch'],['背','bèi','Rücken'],['医院','yī yuàn','Krankenhaus'],['医生','yī shēng','Arzt'],['药','yào','Medizin'],['疼痛','téng tòng','Schmerz'],['感冒','gǎn mào','Erkältung'],['头痛','tóu tòng','Kopfschmerzen'],['发烧','fā shāo','Fieber'],['咳嗽','ké sòu','Husten'],['我病了','wǒ bìng le','Ich bin krank']]},
+
+feelings: {name:'😊 Gefühle',words:[
+['感觉','gǎn jué','Gefühl'],['高兴','gāo xìng','Glücklich/Froh'],['兴奋','xīng fèn','Aufgeregt'],['满足','mǎn zú','Zufrieden'],['伤心','shāng xīn','Traurig'],['生气','shēng qì','Wütend'],['害怕','hài pà','Angst haben'],['紧张','jǐn zhāng','Nervös'],['累','lèi','Müde'],['饿','è','Hungrig'],['渴','kě','Durstig'],['喜欢','xǐ huān','Mögen/Gefallen'],['爱','ài','Lieben'],['讨厌','tǎo yàn','Hassen/Verabscheuen'],['担心','dān xīn','Sich Sorgen machen']]},
+
+clothes: {name:'👗 Kleidung & Einkaufen',words:[
+['衣服','yī fú','Kleidung'],['衬衫','chèn shān','Hemd'],['裤子','kù zi','Hose'],['牛仔裤','niú zǎi kù','Jeans'],['短裤','duǎn kù','Shorts'],['裙子','qún zi','Rock'],['连衣裙','lián yī qún','Kleid'],['外套','wài tào','Mantel/Jacke'],['袜子','wà zi','Socken'],['鞋','xié','Schuhe'],['商店','shāng diàn','Geschäft'],['百货公司','bǎi huò gōng sī','Kaufhaus'],['买','mǎi','Kaufen'],['卖','mài','Verkaufen'],['礼物','lǐ wù','Geschenk'],['现金','xiàn jīn','Bargeld'],['信用卡','xìn yòng kǎ','Kreditkarte'],['多少钱','duō shǎo qián','Wie viel kostet es?'],['太贵了','tài guì le','Zu teuer'],['便宜','pián yi','Günstig']]},
+
+places: {name:'📍 Orte & Richtungen',words:[
+['中国','zhōng guó','China'],['德国','dé guó','Deutschland'],['北京','běi jīng','Peking'],['上海','shàng hǎi','Shanghai'],['家','jiā','Zuhause'],['学校','xué xiào','Schule'],['医院','yī yuàn','Krankenhaus'],['图书馆','tú shū guǎn','Bibliothek'],['公园','gōng yuán','Park'],['厕所','cè suǒ','Toilette'],['饭店','fàn diàn','Restaurant/Hotel'],['机场','jī chǎng','Flughafen'],['火车站','huǒ chē zhàn','Bahnhof'],['左','zuǒ','Links'],['右','yòu','Rechts'],['前面','qián miàn','Vorne'],['后面','hòu miàn','Hinten'],['上面','shàng miàn','Oben'],['下面','xià miàn','Unten'],['里面','lǐ miàn','Drinnen'],['外面','wài miàn','Draussen']]},
+
+weather: {name:'🌤️ Wetter & Jahreszeiten',words:[
+['天气','tiān qì','Wetter'],['晴朗','qíng lǎng','Sonnig'],['多云','duō yún','Bewölkt'],['雨','yǔ','Regen'],['雪','xuě','Schnee'],['风','fēng','Wind'],['热','rè','Heiss'],['冷','lěng','Kalt'],['凉快','liáng kuai','Angenehm kühl'],['春天','chūn tiān','Frühling'],['夏天','xià tiān','Sommer'],['秋天','qiū tiān','Herbst'],['冬天','dōng tiān','Winter'],['季节','jì jié','Jahreszeit'],['春节','chūn jié','Frühlingsfest'],['中秋节','zhōng qiū jié','Mondfest']]},
+
+hobbies: {name:'⚽ Hobbys',words:[
+['爱好','ài hào','Hobbys'],['跑步','pǎo bù','Laufen'],['游泳','yóu yǒng','Schwimmen'],['跳舞','tiào wǔ','Tanzen'],['运动','yùn dòng','Sport treiben'],['做饭','zuò fàn','Kochen'],['看书','kàn shū','Lesen'],['画画','huà huà','Zeichnen'],['旅游','lǚ yóu','Reisen'],['看电影','kàn diàn yǐng','Filme schauen'],['听音乐','tīng yīn yuè','Musik hören'],['玩游戏','wán yóu xì','Spiele spielen'],['唱歌','chàng gē','Singen'],['放风筝','fàng fēng zhēng','Drachen steigen lassen']]},
+
+work: {name:'💼 Arbeit & Berufe',words:[
+['工作','gōng zuò','Arbeit'],['办公室','bàn gōng shì','Büro'],['公司','gōng sī','Unternehmen'],['会议','huì yì','Besprechung'],['员工','yuán gōng','Angestellte/r'],['经理','jīng lǐ','Manager/in'],['老板','lǎo bǎn','Chef/in'],['客户','kè hù','Kunde/Kundin'],['律师','lǜ shī','Anwalt/Anwältin'],['工程师','gōng chéng shī','Ingenieur/in'],['老师','lǎo shī','Lehrer/in'],['学生','xué shēng','Schüler/in'],['医生','yī shēng','Arzt/Ärztin'],['简历','jiǎn lì','Lebenslauf'],['面试','miàn shì','Vorstellungsgespräch'],['合同','hé tóng','Vertrag'],['实习','shí xí','Praktikum']]},
+
+animals: {name:'🐼 Tiere',words:[
+['动物','dòng wù','Tier'],['猫','māo','Katze'],['狗','gǒu','Hund'],['鱼','yú','Fisch'],['鸟','niǎo','Vogel'],['兔子','tù zi','Kaninchen'],['马','mǎ','Pferd'],['猪','zhū','Schwein'],['牛','niú','Kuh/Rind'],['羊','yáng','Schaf'],['鸡','jī','Huhn'],['大象','dà xiàng','Elefant'],['猴子','hóu zi','Affe'],['狮子','shī zi','Löwe'],['老虎','lǎo hǔ','Tiger'],['熊','xióng','Bär'],['熊猫','xióng māo','Panda'],['蛇','shé','Schlange'],['龙','lóng','Drache']]},
+
+verbs: {name:'🏃 Wichtige Verben',words:[
+['是','shì','sein'],['有','yǒu','haben'],['要','yào','wollen'],['去','qù','gehen'],['来','lái','kommen'],['吃','chī','essen'],['喝','hē','trinken'],['看','kàn','schauen/lesen'],['听','tīng','hören'],['说','shuō','sprechen/sagen'],['写','xiě','schreiben'],['做','zuò','machen/tun'],['买','mǎi','kaufen'],['给','gěi','geben'],['走','zǒu','gehen/laufen'],['坐','zuò','sitzen/fahren'],['站','zhàn','stehen'],['找','zhǎo','suchen/finden'],['知道','zhī dào','wissen'],['懂','dǒng','verstehen'],['喜欢','xǐ huān','mögen'],['想','xiǎng','denken/wollen'],['学','xué','lernen'],['教','jiāo','lehren'],['用','yòng','benutzen'],['打','dǎ','schlagen/telefonieren'],['开','kāi','öffnen/fahren'],['关','guān','schliessen'],['让','ràng','lassen'],['帮','bāng','helfen'],['到','dào','ankommen']]},
+
+nature: {name:'🌿 Natur',words:[
+['大自然','dà zì rán','Natur'],['山','shān','Berg'],['水','shuǐ','Wasser'],['河','hé','Fluss'],['海','hǎi','Meer'],['天空','tiān kōng','Himmel'],['星星','xīng xing','Stern'],['月亮','yuè liang','Mond'],['太阳','tài yáng','Sonne'],['花','huā','Blume'],['树','shù','Baum'],['花园','huā yuán','Garten'],['森林','sēn lín','Wald']]},
+
+objects: {name:'📦 Alltagsgegenstände',words:[
+['手机','shǒu jī','Handy'],['电脑','diàn nǎo','Computer'],['电话','diàn huà','Telefon'],['书','shū','Buch'],['笔','bǐ','Stift'],['桌子','zhuō zi','Tisch'],['椅子','yǐ zi','Stuhl'],['车','chē','Auto'],['飞机','fēi jī','Flugzeug'],['钱','qián','Geld'],['钥匙','yào shi','Schlüssel'],['门','mén','Tür'],['窗户','chuāng hu','Fenster'],['伞','sǎn','Regenschirm'],['照片','zhào piàn','Foto'],['地图','dì tú','Karte/Landkarte']]}
+};
+
+// ========== SENTENCES DATA ==========
+const sentencesBasic = [
+['你好！','Nǐ hǎo!','Hallo!'],
+['你好吗？','Nǐ hǎo ma?','Wie geht es dir?'],
+['我很好，谢谢。','Wǒ hěn hǎo, xièxie.','Mir geht es gut, danke.'],
+['你叫什么名字？','Nǐ jiào shénme míngzì?','Wie heisst du?'],
+['我叫...','Wǒ jiào...','Ich heisse...'],
+['我听不懂。','Wǒ tīng bù dǒng.','Ich verstehe nicht.'],
+['请再说一遍。','Qǐng zài shuō yí biàn.','Bitte sag das noch einmal.'],
+['对不起。','Duìbuqǐ.','Entschuldigung.'],
+['没关系。','Méi guānxi.','Macht nichts.'],
+['再见！','Zàijiàn!','Auf Wiedersehen!'],
+['新年快乐！','Xīnnián kuàilè!','Frohes neues Jahr!']
+];
+
+const sentencesShopping = [
+['这个多少钱？','Zhège duōshǎo qián?','Wie viel kostet das?'],
+['太贵了！','Tài guì le!','Zu teuer!'],
+['我可以试穿吗？','Wǒ kěyǐ shì chuān ma?','Kann ich es anprobieren?'],
+['厕所在哪里？','Cèsuǒ zài nǎlǐ?','Wo ist die Toilette?'],
+['我要这个。','Wǒ yào zhège.','Ich möchte dieses.'],
+['我需要买鸡蛋、面包、牛奶和橙汁。','Wǒ xūyào mǎi jīdàn, miànbāo, niúnǎi hé chéngzhī.','Ich muss Eier, Brot, Milch und Orangensaft kaufen.']
+];
+
+const sentencesGrammar = [
+['妈妈工作。','Māma gōngzuò.','Mama arbeitet. (SVO)'],
+['天空很蓝。','Tiānkōng hěn lán.','Der Himmel ist blau. (很+Adj.)'],
+['他又大又高。','Tā yòu dà yòu gāo.','Er ist gross und stark. (又...又)'],
+['她把钱包从口袋里拿了出来。','Tā bǎ qiánbāo cóng kǒudài lǐ ná le chūlái.','Sie nahm die Geldbörse aus der Tasche. (把)'],
+['我们被他骂了。','Wǒmen bèi tā mà le.','Wir wurden von ihm beschimpft. (被)'],
+['他比我高。','Tā bǐ wǒ gāo.','Er ist grösser als ich. (比)'],
+['因为今天我生病了，所以我没有去上班。','Yīnwèi jīntiān wǒ shēngbìng le, suǒyǐ wǒ méiyǒu qù shàngbān.','Weil ich heute krank bin, ging ich nicht arbeiten.'],
+['我坐飞机从上海到北京去。','Wǒ zuò fēijī cóng Shànghǎi dào Běijīng qù.','Ich fliege von Shanghai nach Peking.'],
+['你吃不吃？','Nǐ chī bu chī?','Isst du (oder nicht)? (A-nicht-A)'],
+['墙上挂着一幅画。','Qiáng shàng guà zhe yì fú huà.','An der Wand hängt ein Bild. (着)']
+];
+
+// ========== RENDER VOCABULARY ==========
+function renderVocabTable(words){
+  let h='<table class="vocab-table"><tr><th>汉字</th><th>Pinyin</th><th>Deutsch</th><th>🔊</th></tr>';
+  words.forEach(w=>{
+    h+=`<tr><td class="cn-cell chinese">${w[0]}</td><td>${w[1]}</td><td>${w[2]}</td><td><button class="audio-btn" onclick="speak('${w[0]}','zh-CN')">🔊</button></td></tr>`;
+  });
+  return h+'</table>';
+}
+
+function showTopic(key){
+  document.querySelectorAll('.topic-tab').forEach((t,i)=>{
+    let keys=Object.keys(vocabData);
+    t.classList.toggle('active',keys[i]===key);
+  });
+  let d=vocabData[key];
+  document.getElementById('topicContent').innerHTML='<h3>'+d.name+' <button class="audio-btn" onclick="speakAllWords(''+key+'')">🔊 Alle anhören</button></h3>'+renderVocabTable(d.words);
+}
+
+function speakAllWords(key){
+  let words=vocabData[key].words;
+  let i=0;
+  function next(){
+    if(i<words.length){speak(words[i][0],'zh-CN');i++;setTimeout(next,1800);}
+  }
+  next();
+}
+
+// Render sentences
+function renderSentences(arr,elId){
+  let h='';
+  arr.forEach(s=>{
+    h+=`<div class="example"><div class="cn chinese">${s[0]}</div><div class="py">${s[1]}</div><div class="de">${s[2]}</div><button class="audio-btn" onclick="speak('${s[0]}','zh-CN')">🔊</button></div>`;
+  });
+  document.getElementById(elId).innerHTML=h;
+}
+
+// ========== FLASHCARDS ==========
+let fcIndex=0, fcWords=[], fcFlipped=false;
+
+function getDirection(){return document.querySelector('input[name="fcDir"]:checked').value;}
+
+function resetFlashcards(){
+  let key=document.getElementById('fcTopicSelect').value;
+  let d=vocabData[key];
+  fcWords=[...d.words];
+  if(document.getElementById('fcShuffle').checked){fcWords.sort(()=>Math.random()-0.5);}
+  fcIndex=0;fcFlipped=false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  updateCard();
+}
+
+function updateCard(){
+  if(!fcWords.length)return;
+  let w=fcWords[fcIndex];
+  let dir=getDirection();
+  if(dir==='cn-de'){
+    document.getElementById('fcFrontBig').textContent=w[0];
+    document.getElementById('fcFrontSub').textContent=w[1];
+    document.getElementById('fcFrontAudio').onclick=function(e){e.stopPropagation();speak(w[0],'zh-CN');};
+    document.getElementById('fcBackBig').textContent=w[2];
+    document.getElementById('fcBackSub').textContent=w[0]+' ('+w[1]+')';
+    document.getElementById('fcBackAudio').onclick=function(e){e.stopPropagation();speakDE(w[2]);};
+  } else {
+    document.getElementById('fcFrontBig').textContent=w[2];
+    document.getElementById('fcFrontSub').textContent='';
+    document.getElementById('fcFrontAudio').onclick=function(e){e.stopPropagation();speakDE(w[2]);};
+    document.getElementById('fcBackBig').textContent=w[0];
+    document.getElementById('fcBackSub').textContent=w[1];
+    document.getElementById('fcBackAudio').onclick=function(e){e.stopPropagation();speak(w[0],'zh-CN');};
+  }
+  document.getElementById('fcCounter').textContent=`Karte ${fcIndex+1} von ${fcWords.length}`;
+  document.getElementById('fcProgress').style.width=((fcIndex+1)/fcWords.length*100)+'%';
+}
+
+function flipCard(){
+  fcFlipped=!fcFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped',fcFlipped);
+}
+function nextCard(){fcIndex=(fcIndex+1)%fcWords.length;fcFlipped=false;document.getElementById('flashcard').classList.remove('flipped');updateCard();}
+function prevCard(){fcIndex=(fcIndex-1+fcWords.length)%fcWords.length;fcFlipped=false;document.getElementById('flashcard').classList.remove('flipped');updateCard();}
+
+// ========== QUIZ ==========
+let quizWords=[], quizIndex=0, quizScore=0, quizTotal=0;
+
+function startQuiz(){
+  let key=document.getElementById('quizTopicSelect').value;
+  let d=vocabData[key];
+  quizWords=[...d.words].sort(()=>Math.random()-0.5).slice(0,10);
+  quizIndex=0;quizScore=0;quizTotal=quizWords.length;
+  showQuizQuestion();
+}
+
+function showQuizQuestion(){
+  if(quizIndex>=quizTotal){
+    document.getElementById('quizArea').innerHTML=`<div style="text-align:center;padding:30px;"><h3>🎉 Quiz beendet!</h3><p style="font-size:1.3rem;margin:15px 0;">Ergebnis: <strong style="color:var(--cn-gold);">${quizScore}/${quizTotal}</strong></p><button class="fc-btn next" onclick="startQuiz()">Nochmal 🔄</button></div>`;
+    document.getElementById('quizScore').textContent='';
+    return;
+  }
+  let w=quizWords[quizIndex];
+  let allWords=[];
+  Object.values(vocabData).forEach(v=>allWords.push(...v.words));
+  let opts=[w[2]];
+  while(opts.length<4){
+    let r=allWords[Math.floor(Math.random()*allWords.length)][2];
+    if(!opts.includes(r))opts.push(r);
+  }
+  opts.sort(()=>Math.random()-0.5);
+  let h=`<div style="text-align:center;margin:20px 0;"><p style="color:#a0a0c0;">Frage ${quizIndex+1} von ${quizTotal}</p><div style="font-size:2.5rem;font-family:'Noto Sans SC';font-weight:700;color:#fff;margin:15px 0;">${w[0]}</div><div style="color:var(--cn-gold);margin-bottom:5px;">${w[1]}</div><button class="audio-btn" onclick="speak('${w[0]}','zh-CN')" style="margin-bottom:20px;">🔊 Anhören</button></div>`;
+  opts.forEach(o=>{
+    h+=`<button class="quiz-option" onclick="checkQuiz(this,'${o.replace(/'/g,"\'")}','${w[2].replace(/'/g,"\'")}')">${o}</button>`;
+  });
+  document.getElementById('quizArea').innerHTML=h;
+  document.getElementById('quizScore').textContent=`Punkte: ${quizScore}/${quizIndex}`;
+}
+
+function checkQuiz(el,chosen,correct){
+  document.querySelectorAll('.quiz-option').forEach(b=>{
+    b.onclick=null;
+    if(b.textContent===correct)b.classList.add('correct');
+    else if(b===el && chosen!==correct)b.classList.add('wrong');
+  });
+  if(chosen===correct)quizScore++;
+  quizIndex++;
+  setTimeout(showQuizQuestion,1200);
+}
+
+// ========== SEARCH ==========
+function searchVocab(){
+  let q=document.getElementById('searchInput').value.toLowerCase().trim();
+  if(q.length<1){document.getElementById('searchResults').innerHTML='';return;}
+  let results=[];
+  Object.values(vocabData).forEach(cat=>{
+    cat.words.forEach(w=>{
+      if(w[0].includes(q)||w[1].toLowerCase().includes(q)||w[2].toLowerCase().includes(q)){
+        results.push(w);
+      }
+    });
+  });
+  if(!results.length){document.getElementById('searchResults').innerHTML='<p style="color:#a0a0c0;">Keine Ergebnisse gefunden.</p>';return;}
+  document.getElementById('searchResults').innerHTML=renderVocabTable(results.slice(0,50));
+}
+
+// ========== COLLAPSIBLE ==========
+function toggleCollapse(el){
+  el.classList.toggle('open');
+  let content=el.nextElementSibling;
+  content.classList.toggle('open');
+}
+
+// ========== INIT ==========
+window.addEventListener('DOMContentLoaded',()=>{
+  showTopic('greetings');
+  renderSentences(sentencesBasic,'sentencesBasic');
+  renderSentences(sentencesShopping,'sentencesShopping');
+  renderSentences(sentencesGrammar,'sentencesGrammar');
+  // Populate selects
+  let sel1=document.getElementById('fcTopicSelect');
+  let sel2=document.getElementById('quizTopicSelect');
+  Object.keys(vocabData).forEach(k=>{
+    let o1=document.createElement('option');o1.value=k;o1.textContent=vocabData[k].name;sel1.appendChild(o1);
+    let o2=document.createElement('option');o2.value=k;o2.textContent=vocabData[k].name;sel2.appendChild(o2);
+  });
+  resetFlashcards();
+  // Nav highlight
+  const sections=document.querySelectorAll('.section');
+  const navLinks=document.querySelectorAll('nav a');
+  window.addEventListener('scroll',()=>{
+    let cur='';
+    sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id;});
+    navLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+  });
+});
+</script>
+</body>
+</html>
